@@ -94,72 +94,7 @@ public class ViewCommand {
 
         return 1;
     }
-
-//    public static int trinkets(CommandContext<ServerCommandSource> context) throws CommandSyntaxException {
-//        ServerPlayerEntity player = context.getSource().getPlayer();
-//        ServerPlayerEntity requestedPlayer = getRequestedPlayer(context);
-//        TrinketComponent requestedComponent = TrinketsApi.getTrinketComponent(requestedPlayer).get();
-//
-//        boolean canModify = Permissions.check(context.getSource(), permModify, true);
-//
-//        Permissions.check(requestedPlayer.getUuid(), permProtected, false).thenAcceptAsync(isProtected -> {
-//            if (isProtected) {
-//                context.getSource().sendError(Text.literal(msgProtected));
-//            } else {
-//                SimpleGui gui = new SavingPlayerDataGui(ScreenHandlerType.GENERIC_9X2, player, requestedPlayer);
-//                addBackground(gui);
-//                gui.setTitle(requestedPlayer.getName());
-//                int index = 0;
-//                for (Map<String, TrinketInventory> group : requestedComponent.getInventory().values()) {
-//                    for (TrinketInventory inventory : group.values()) {
-//                        for (int i = 0; i < inventory.size(); i++) {
-//                            gui.setSlotRedirect(index, canModify ? new Slot(inventory, i, 0, 0) : new UnmodifiableSlot(inventory, i));
-//                            index += 1;
-//                        }
-//                    }
-//                }
-//
-//                gui.open();
-//            }
-//        });
-//
-//        return 1;
-//    }
-
-//    public static int apoli(CommandContext<ServerCommandSource> context) throws CommandSyntaxException {
-//        ServerPlayerEntity player = context.getSource().getPlayer();
-//        ServerPlayerEntity requestedPlayer = getRequestedPlayer(context);
-//
-//        boolean canModify = Permissions.check(context.getSource(), permModify, true);
-//
-//        Permissions.check(requestedPlayer.getUuid(), permProtected, false).thenAcceptAsync(isProtected -> {
-//            if (isProtected) {
-//                context.getSource().sendError(Text.literal(msgProtected));
-//            } else {
-//                List<InventoryPower> inventories = PowerHolderComponent.getPowers(requestedPlayer,
-//                        InventoryPower.class);
-//                if (inventories.isEmpty()) {
-//                    context.getSource().sendError(Text.literal("Requested player has no inventory power"));
-//                } else {
-//                    SimpleGui gui = new SavingPlayerDataGui(ScreenHandlerType.GENERIC_9X5, player, requestedPlayer);
-//                    gui.setTitle(requestedPlayer.getName());
-//                    addBackground(gui);
-//                    int index = 0;
-//                    for (InventoryPower inventory : inventories) {
-//                        for (int i = 0; i < inventory.size(); i++) {
-//                            gui.setSlotRedirect(index, canModify ? new Slot(inventory, i, 0, 0) : new UnmodifiableSlot(inventory, i));
-//                            index += 1;
-//                        }
-//                    }
-//
-//                    gui.open();
-//                }
-//            }
-//        });
-//
-//        return 1;
-//    }
-
+    
     private static ServerPlayerEntity getRequestedPlayer(CommandContext<ServerCommandSource> context)
             throws CommandSyntaxException {
         GameProfile requestedProfile = GameProfileArgumentType.getProfileArgument(context, "target").iterator().next();
