@@ -5,6 +5,7 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.william278.husksync.api.FabricHuskSyncAPI;
 import net.william278.husksync.data.DataSnapshot;
 import net.william278.husksync.data.FabricData;
+import net.william278.husksync.redis.RedisManager;
 
 import java.util.Optional;
 import java.util.concurrent.CompletableFuture;
@@ -33,6 +34,8 @@ public class HuskSyncHook {
             }
             snapshot.setSaveCause(DataSnapshot.SaveCause.INVENTORY_COMMAND);
             huskSyncAPI.updateSnapshot(user, snapshot);
+            RedisManager redisManager = huskSyncAPI.getPlugin().getRedisManager();
+            redisManager.clearUserData(user);
         }))));
     }
 

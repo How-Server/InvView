@@ -62,6 +62,7 @@ dependencies {
     //modLocalRuntime "maven.modrinth:origins:1.10.0"
     modImplementation "net.william278.husksync:husksync-common:3.8.7"
     modImplementation "net.william278.husksync:husksync-fabric:3.8.7+1.21.8"
+    implementation include("redis.clients:jedis:$jedis_version")
 }
 
 processResources {
