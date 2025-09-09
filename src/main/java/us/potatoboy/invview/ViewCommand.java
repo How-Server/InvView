@@ -9,6 +9,8 @@ import eu.pb4.sgui.api.gui.SimpleGui;
 import me.lucko.fabric.api.permissions.v0.Permissions;
 import net.minecraft.command.argument.GameProfileArgumentType;
 import net.minecraft.inventory.EnderChestInventory;
+import net.minecraft.inventory.Inventory;
+import net.minecraft.inventory.SimpleInventory;
 import net.minecraft.item.Items;
 import net.minecraft.network.packet.c2s.common.SyncedClientOptions;
 import net.minecraft.registry.RegistryKey;
@@ -25,6 +27,7 @@ import net.minecraft.util.ErrorReporter;
 import net.minecraft.util.Identifier;
 import us.potatoboy.invview.gui.SavingPlayerDataGui;
 import us.potatoboy.invview.gui.UnmodifiableSlot;
+import us.potatoboy.invview.integration.HuskSyncHook;
 import us.potatoboy.invview.mixin.EntityAccessor;
 
 import java.util.Optional;
@@ -45,9 +48,26 @@ public class ViewCommand {
         Permissions.check(requestedPlayer.getUuid(), permProtected, false).thenAcceptAsync(isProtected -> {
             if (isProtected) {
                 context.getSource().sendError(Text.literal(msgProtected));
+            } else if (!player.getServer().getPlayerManager().getPlayerList().contains(requestedPlayer)) {
+                HuskSyncHook huskSyncHook = new HuskSyncHook();
+                huskSyncHook.getInventory(requestedPlayer).thenAccept(inventoryContents -> {
+                    SimpleGui gui = new SavingPlayerDataGui(ScreenHandlerType.GENERIC_9X5, player, requestedPlayer);
+                    gui.setTitle(Text.of(requestedPlayer.getName().getString() + "(Offline[HuskSync])"));
+                    addBackground(gui);
+
+                    Inventory inventory = new SimpleInventory(inventoryContents.length);
+                    for (int i = 0; i < inventoryContents.length; i++) {
+                        if (inventoryContents[i] != null) inventory.setStack(i, inventoryContents[i]);
+                    }
+                    for (int i = 0; i < inventory.size(); i++) {
+                        gui.setSlotRedirect(i, canModify ? new Slot(inventory, i, 0, 0)
+                                : new UnmodifiableSlot(inventory, i));
+                    }
+                    gui.open();
+                });
             } else {
                 SimpleGui gui = new SavingPlayerDataGui(ScreenHandlerType.GENERIC_9X5, player, requestedPlayer);
-                gui.setTitle(requestedPlayer.getName());
+                gui.setTitle(Text.of(requestedPlayer.getName().getString() + "(Online)"));
                 addBackground(gui);
                 for (int i = 0; i < requestedPlayer.getInventory().size(); i++) {
                     gui.setSlotRedirect(i, canModify ? new Slot(requestedPlayer.getInventory(), i, 0, 0)
@@ -71,6 +91,23 @@ public class ViewCommand {
         Permissions.check(requestedPlayer.getUuid(), permProtected, false).thenAcceptAsync(isProtected -> {
             if (isProtected) {
                 context.getSource().sendError(Text.literal(msgProtected));
+            } else if (!player.getServer().getPlayerManager().getPlayerList().contains(requestedPlayer)) {
+                HuskSyncHook huskSyncHook = new HuskSyncHook();
+                huskSyncHook.getEnderChest(requestedPlayer).thenAccept(enderChestContents -> {
+                    SimpleGui gui = new SavingPlayerDataGui(ScreenHandlerType.GENERIC_9X3, player, requestedPlayer);
+                    gui.setTitle(Text.of(requestedPlayer.getName().getString() + "(Offline[HuskSync])"));
+                    addBackground(gui);
+
+                    Inventory inventory = new SimpleInventory(enderChestContents.length);
+                    for (int i = 0; i < enderChestContents.length; i++) {
+                        if (enderChestContents[i] != null) inventory.setStack(i, enderChestContents[i]);
+                    }
+                    for (int i = 0; i < inventory.size(); i++) {
+                        gui.setSlotRedirect(i, canModify ? new Slot(inventory, i, 0, 0)
+                                : new UnmodifiableSlot(inventory, i));
+                    }
+                    gui.open();
+                });
             } else {
                 ScreenHandlerType<?> screenHandlerType = switch (requestedEchest.size()) {
                     case 9 -> ScreenHandlerType.GENERIC_9X1;
@@ -81,7 +118,7 @@ public class ViewCommand {
                     default -> ScreenHandlerType.GENERIC_9X3;
                 };
                 SimpleGui gui = new SavingPlayerDataGui(screenHandlerType, player, requestedPlayer);
-                gui.setTitle(requestedPlayer.getName());
+                gui.setTitle(Text.of(requestedPlayer.getName().getString() + "(Online)"));
                 addBackground(gui);
                 for (int i = 0; i < requestedEchest.size(); i++) {
                     gui.setSlotRedirect(i,

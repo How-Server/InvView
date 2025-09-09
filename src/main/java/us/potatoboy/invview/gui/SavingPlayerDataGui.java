@@ -1,9 +1,11 @@
 package us.potatoboy.invview.gui;
 
 import eu.pb4.sgui.api.gui.SimpleGui;
+import net.minecraft.item.ItemStack;
 import net.minecraft.screen.ScreenHandlerType;
 import net.minecraft.server.network.ServerPlayerEntity;
 import us.potatoboy.invview.InvView;
+import us.potatoboy.invview.integration.HuskSyncHook;
 
 public class SavingPlayerDataGui extends SimpleGui {
     private final ServerPlayerEntity savedPlayer;
@@ -21,6 +23,15 @@ public class SavingPlayerDataGui extends SimpleGui {
 
     @Override
     public void onClose() {
-        InvView.savePlayerData(savedPlayer);
+        if (!player.getServer().getPlayerManager().getPlayerList().contains(savedPlayer)) {
+            ItemStack[] slotRedirects = new ItemStack[this.slotRedirects.length];
+            for (int i = 0; i < this.slotRedirects.length; i++) {
+                if (this.slotRedirects[i] != null) slotRedirects[i] = this.slotRedirects[i].getStack();
+                else slotRedirects[i] = ItemStack.EMPTY;
+            }
+            new HuskSyncHook().setData(savedPlayer, slotRedirects);
+        } else {
+            InvView.savePlayerData(savedPlayer);
+        }
     }
 }
