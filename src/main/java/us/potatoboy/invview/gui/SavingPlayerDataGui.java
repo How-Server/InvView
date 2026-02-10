@@ -23,7 +23,7 @@ public class SavingPlayerDataGui extends SimpleGui {
 
     @Override
     public void onClose() {
-        if (!player.getServer().getPlayerManager().getPlayerList().contains(savedPlayer)) {
+        if (!player.getEntityWorld().getServer().getPlayerManager().getPlayerList().contains(savedPlayer)) {
             ItemStack[] slotRedirects = new ItemStack[this.slotRedirects.length];
             for (int i = 0; i < this.slotRedirects.length; i++) {
                 if (this.slotRedirects[i] != null) slotRedirects[i] = this.slotRedirects[i].getStack();

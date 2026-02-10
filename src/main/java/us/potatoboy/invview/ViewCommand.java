@@ -50,7 +50,7 @@ public class ViewCommand {
         Permissions.check(requestedPlayer.getUuid(), permProtected, false).thenAcceptAsync(isProtected -> {
             if (isProtected) {
                 context.getSource().sendError(Text.literal(msgProtected));
-            } else if (!player.getServer().getPlayerManager().getPlayerList().contains(requestedPlayer)) {
+            } else if (!player.getEntityWorld().getServer().getPlayerManager().getPlayerList().contains(requestedPlayer)) {
                 HuskSyncHook huskSyncHook = new HuskSyncHook();
                 huskSyncHook.getInventory(requestedPlayer).thenAccept(inventoryContents -> {
                     SimpleGui gui = new SavingPlayerDataGui(ScreenHandlerType.GENERIC_9X5, player, requestedPlayer);
@@ -93,7 +93,7 @@ public class ViewCommand {
         Permissions.check(requestedPlayer.getUuid(), permProtected, false).thenAcceptAsync(isProtected -> {
             if (isProtected) {
                 context.getSource().sendError(Text.literal(msgProtected));
-            } else if (!player.getServer().getPlayerManager().getPlayerList().contains(requestedPlayer)) {
+            } else if (!player.getEntityWorld().getServer().getPlayerManager().getPlayerList().contains(requestedPlayer)) {
                 HuskSyncHook huskSyncHook = new HuskSyncHook();
                 huskSyncHook.getEnderChest(requestedPlayer).thenAccept(enderChestContents -> {
                     SimpleGui gui = new SavingPlayerDataGui(ScreenHandlerType.GENERIC_9X3, player, requestedPlayer);
