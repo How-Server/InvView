@@ -3,11 +3,10 @@
 
 name: Java CI with Gradle
 
+# Manual only: building needs the paid HuskSync jar in dependencies/, which is not in the repo.
+# Build locally instead (see the 版本更新 SOP).
 on:
-  push:
-    branches: [ master ]
-  pull_request:
-    branches: [ master ]
+  workflow_dispatch:
 
 jobs:
   build:
