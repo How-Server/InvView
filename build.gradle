@@ -1,5 +1,5 @@
 plugins {
-    id 'fabric-loom' version '1.14-SNAPSHOT'
+    id 'net.fabricmc.fabric-loom' version '1.19-SNAPSHOT'
     id 'maven-publish'
 }
 
@@ -39,16 +39,15 @@ base {
 dependencies {
     //to change the versions see the gradle.properties file
     minecraft "com.mojang:minecraft:${project.minecraft_version}"
-    mappings "net.fabricmc:yarn:${project.yarn_mappings}:v2"
-    modImplementation "net.fabricmc:fabric-loader:${project.loader_version}"
+    implementation "net.fabricmc:fabric-loader:${project.loader_version}"
 
     // Fabric API. This is technically optional, but you probably want it anyway.
-    modImplementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
+    implementation "net.fabricmc.fabric-api:fabric-api:${project.fabric_version}"
 
     // PSA: Some older mods, compiled on Loom 0.2.1, might have outdated Maven POMs.
     // You may need to force-disable transitiveness on them.
-    modImplementation include("eu.pb4:sgui:${project.sgui_version}")
-    modImplementation include("me.lucko:fabric-permissions-api:${project.permission_api_version}")
+    implementation include("eu.pb4:sgui:${project.sgui_version}")
+    implementation include("me.lucko:fabric-permissions-api:${project.permission_api_version}")
 
 //    modImplementation "dev.emi:trinkets:${project.trinkets_version}"
 //    modImplementation "com.github.apace100:apoli:${project.apoli_version}"
@@ -58,9 +57,11 @@ dependencies {
     //modLocalRuntime "maven.modrinth:expanded-enderchest:1.0.0+1.19.3"
     //modLocalRuntime "maven.modrinth:elytra-slot:6uCj1VmZ"
     //modLocalRuntime "maven.modrinth:origins:1.10.0"
-    modImplementation "net.william278.husksync:husksync-common:3.8.7"
-    modImplementation "net.william278.husksync:husksync-fabric:3.8.7+1.21.8"
-    implementation include("redis.clients:jedis:$jedis_version")
+    // HuskSync jar used on the server (Mod-<version> on Drive); compile-only, not bundled.
+    // Its nested jars (HuskSync-Common, lettuce, DesertWell, ...) are needed on the compile classpath too.
+    def huskSyncJar = file('dependencies/HuskSync-Fabric-4.2.0-2649607+mc.26.4.jar')
+    compileOnly files(huskSyncJar)
+    compileOnly zipTree(huskSyncJar).matching { include 'META-INF/jars/*.jar' }
 }
 
 processResources {
@@ -78,8 +79,8 @@ tasks.withType(JavaCompile) {
 }
 
 java {
-    sourceCompatibility = JavaVersion.VERSION_21
-    targetCompatibility = JavaVersion.VERSION_21
+    sourceCompatibility = JavaVersion.VERSION_25
+    targetCompatibility = JavaVersion.VERSION_25
 }
 
 jar {
