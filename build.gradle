@@ -58,7 +58,7 @@ dependencies {
     //modLocalRuntime "maven.modrinth:origins:1.10.0"
     // HuskSync jar used on the server (Mod-<version> on Drive); compile-only, not bundled.
     // Its nested jars (HuskSync-Common, lettuce, DesertWell, ...) are needed on the compile classpath too.
-    def huskSyncJar = file('dependencies/HuskSync-Fabric-4.2.0-2649607+mc.26.4.jar')
+    def huskSyncJar = file('dependencies/HuskSync-Fabric-4.2.0+mc.26.4.1.jar')
     compileOnly files(huskSyncJar)
     compileOnly zipTree(huskSyncJar).matching { include 'META-INF/jars/*.jar' }
 }
